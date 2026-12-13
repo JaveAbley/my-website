@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>True Alignment Capital</title>
+  <script>
+    if (new URLSearchParams(window.location.search).has('skipIntro')) {
+      document.documentElement.classList.add('skip-intro');
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #fff; color: #11202b;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      text-align: center; padding: 2rem;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes logoColorShimmerIn {
+      0% { opacity: 0; filter: brightness(1.5); }
+      25% { opacity: var(--pulse-high); filter: brightness(1.35); }
+      45% { opacity: var(--pulse-low); filter: brightness(1.05); }
+      70% { opacity: var(--pulse-high); filter: brightness(1.25); }
+      85% { opacity: var(--pulse-mid); filter: brightness(1.05); }
+      100% { opacity: 1; filter: none; }
+    }
+    @keyframes logoWipeLeftToRight {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes logoWipeTopToBottom {
+      from { clip-path: inset(0 0 100% 0); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes logoWipeRightToLeft {
+      from { clip-path: inset(0 0 0 100%); }
+      to { clip-path: inset(0); }
+    }
+
+    /* LOGO: each color facet shimmers in with its own pulse speed */
+    .logo { position: relative; width: min(450px, 100%); aspect-ratio: 716 / 622; }
+    .logo-piece { position: absolute; inset: 0; --reveal-delay: 0.2s; }
+    .logo-piece-top {
+      --reveal-delay: 0.18s;
+      animation: logoWipeLeftToRight 1.62s ease-in-out var(--reveal-delay) both;
+    }
+    .logo-piece-right {
+      --reveal-delay: 1.17s;
+      animation: logoWipeTopToBottom 1.62s ease-in-out var(--reveal-delay) both;
+    }
+    .logo-piece-left {
+      --reveal-delay: 2.16s;
+      animation: logoWipeRightToLeft 1.62s ease-in-out var(--reveal-delay) both;
+    }
+    .logo img {
+      --duration: 1.26s;
+      --pulse-high: 0.8; --pulse-low: 0.35; --pulse-mid: 0.6;
+      position: absolute; inset: 0; width: 100%; opacity: 0;
+      animation: logoColorShimmerIn var(--duration) ease-in-out var(--reveal-delay) forwards;
+    }
+    .logo .color-light { --duration: 1.62s; --pulse-high: 0.72; --pulse-low: 0.42; --pulse-mid: 0.82; }
+    .logo .color-medium { --duration: 1.215s; --pulse-high: 0.88; --pulse-low: 0.3; --pulse-mid: 0.68; }
+    .logo .color-dark { --duration: 0.855s; --pulse-high: 0.76; --pulse-low: 0.48; --pulse-mid: 0.55; }
+
+    /* TITLE */
+    .title { margin-top: 1.5rem; opacity: 0; animation: fadeIn 0.8s ease 3.96s forwards; }
+    .title h1 { margin: 0; font-size: 2.6rem; font-weight: 700; letter-spacing: 0.04em; }
+    .title .sub { display: flex; align-items: center; gap: 1rem; justify-content: center;
+                  font-size: 1.5rem; font-weight: 600; letter-spacing: 0.35em; margin-top: 0.3rem; }
+    .title .sub::before, .title .sub::after { content: ""; height: 2px; width: 110px; background: #11202b; }
+
+    /* DESCRIPTION */
+    .description { width: 100%; max-width: 900px; font-size: 1.05rem; line-height: 1.7; margin-top: 3.5rem;
+                   opacity: 0; animation: fadeIn 0.8s ease 4.41s forwards; }
+    .description::before { content: ""; display: block; width: 120px; height: 1px;
+                           margin: 0 auto 1rem; background: #11202b; }
+    .description span { display: block; }
+
+    /* CONTACT FLIP CARD */
+    .flip-container { margin-top: auto; width: min(360px, 100%); height: 170px; perspective: 1000px;
+                      opacity: 0; animation: fadeIn 0.8s ease 4.77s forwards; }
+    .skip-intro .logo-piece { animation: none; clip-path: none; }
+    .skip-intro .logo img, .skip-intro .title, .skip-intro .description, .skip-intro .flip-container {
+      animation: none; opacity: 1;
+    }
+    .flipper { position: relative; width: 100%; height: 100%;
+               transition: transform 0.7s; transform-style: preserve-3d; }
+    .flip-container.flipped .flipper { transform: rotateY(180deg); }
+    .front, .back { position: absolute; inset: 0; backface-visibility: hidden;
+                    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .back { transform: rotateY(180deg); }
+
+    .contact-btn, .option { font: inherit; cursor: pointer; border: 2px solid #11202b;
+                            border-radius: 6px; transition: background 0.2s, color 0.2s; }
+    .contact-btn { padding: 0.9rem 2.8rem; font-size: 1.05rem; font-weight: 600;
+                   letter-spacing: 0.1em; background: #11202b; color: #fff; }
+    .contact-btn:hover { background: #4cc97a; border-color: #4cc97a; }
+    .back p { margin: 0 0 1rem; font-weight: 600; }
+    .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .option { padding: 0.6rem 1rem; background: #fff; color: #11202b; text-decoration: none; font-weight: 600; }
+    .option:hover { background: #11202b; color: #fff; }
+    .back-link { margin-top: 1rem; font: inherit; font-size: 0.85rem; color: #777;
+                 background: none; border: none; cursor: pointer; }
+    @media (max-width: 360px) {
+      .flip-container { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo" aria-label="True Alignment Capital logo">
+    <div class="logo-piece logo-piece-top">
+      <img class="color-light" src="images/logo-color-layers/top-light.png" alt="">
+      <img class="color-medium" src="images/logo-color-layers/top-medium.png" alt="">
+      <img class="color-dark" src="images/logo-color-layers/top-dark.png" alt="">
+    </div>
+    <div class="logo-piece logo-piece-right">
+      <img class="color-light" src="images/logo-color-layers/right-light.png" alt="">
+      <img class="color-medium" src="images/logo-color-layers/right-medium.png" alt="">
+      <img class="color-dark" src="images/logo-color-layers/right-dark.png" alt="">
+    </div>
+    <div class="logo-piece logo-piece-left">
+      <img class="color-light" src="images/logo-color-layers/left-light.png" alt="">
+      <img class="color-medium" src="images/logo-color-layers/left-medium.png" alt="">
+      <img class="color-dark" src="images/logo-color-layers/left-dark.png" alt="">
+    </div>
+  </div>
+
+  <div class="title">
+    <h1>TRUE ALIGNMENT</h1>
+    <div class="sub">CAPITAL</div>
+  </div>
+
+  <!-- CHANGE THIS TEXT to your company description -->
+  <p class="description">
+    <span>We are a boutique third-party financial marketing firm built on integrity, transparency and alignment with our client's goals.</span>
+    <span>Quantifiable capital raising track record and meaningful, ongoing relationships with market participants.</span>
+  </p>
+
+  <div class="flip-container" id="contactCard">
+    <div class="flipper">
+      <div class="front">
+        <button class="contact-btn" onclick="flip(true)">CONTACT</button>
+      </div>
+      <div class="back">
+        <p>Are you a:</p>
+        <div class="options">
+          <a class="option" href="contact.html?type=manager">Manager</a>
+          <a class="option" href="contact.html?type=investor">Investor</a>
+          <a class="option" href="contact.html?type=other">Other</a>
+          <a class="option" href="government-agent.html">Government Agent</a>
+        </div>
+        <button class="back-link" onclick="flip(false)">← back</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function flip(state) {
+      document.getElementById('contactCard').classList.toggle('flipped', state);
+    }
+  </script>
+</body>
+</html>

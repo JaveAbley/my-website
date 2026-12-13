@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | True Alignment Capital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 2rem;
+      display: flex; justify-content: center; align-items: center;
+      background: #fff; color: #11202b;
+      font-family: 'Montserrat', sans-serif;
+    }
+    main { width: min(100%, 560px); }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    p { margin: 0 0 2rem; line-height: 1.6; }
+    .required-note { margin: -1rem 0 1.1rem; font-size: 0.9rem; }
+    .required-marker { color: #b42318; }
+    form { display: grid; gap: 1.1rem; }
+    label { display: grid; gap: 0.45rem; font-weight: 600; }
+    input, textarea {
+      width: 100%; padding: 0.8rem; border: 1px solid #88939b;
+      border-radius: 6px; color: inherit; font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid #4cc97a; outline-offset: 2px; }
+    button {
+      justify-self: start; padding: 0.9rem 2rem; border: 2px solid #11202b;
+      border-radius: 6px; background: #11202b; color: #fff;
+      font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #4cc97a; border-color: #4cc97a; }
+    .back-link { display: inline-block; margin-top: 1.5rem; color: #11202b; }
+    @media (max-width: 480px) {
+      body { padding: 1.25rem; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="formTitle">Contact us</h1>
+    <p>Share a few details and we'll be in touch. Submitting opens your email app so you can send your enquiry.</p>
+    <p class="required-note">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
+
+    <form id="inquiryForm" action="mailto:tom.wyse@truealignmentcapital.com,juanita.kum-yuen@truealignmentcapital.com?subject=Website%20enquiry" method="post" enctype="text/plain">
+      <input type="hidden" id="inquiryType" name="Enquiry type">
+      <label>
+        <span>First name <span class="required-marker" aria-hidden="true">*</span></span>
+        <input type="text" name="First name" autocomplete="given-name" required>
+      </label>
+      <label>
+        <span>Surname <span class="required-marker" aria-hidden="true">*</span></span>
+        <input type="text" name="Surname" autocomplete="family-name" required>
+      </label>
+      <label>
+        <span>Name of company <span class="required-marker" aria-hidden="true">*</span></span>
+        <input type="text" name="Name of company" autocomplete="organization" required>
+      </label>
+      <label>
+        <span>Email address <span class="required-marker" aria-hidden="true">*</span></span>
+        <input type="email" name="Email address" autocomplete="email" required>
+      </label>
+      <label>
+        <span>Phone number <span class="required-marker" aria-hidden="true">*</span></span>
+        <input type="tel" name="Phone number" autocomplete="tel" inputmode="tel" placeholder="+61 412 345 678" aria-describedby="phoneHelp" required>
+      </label>
+      <small id="phoneHelp">Include your country calling code, such as +61 or +1.</small>
+      <div id="assetClassField" hidden>
+        <label for="assetClassInterest">Description of interest in asset class</label>
+        <textarea id="assetClassInterest" name="Description of interest in asset class" rows="4"></textarea>
+      </div>
+      <button type="submit">Send enquiry</button>
+    </form>
+
+    <a class="back-link" href="index.html?skipIntro=1">Back to home</a>
+  </main>
+
+  <script>
+    const inquiryTypes = {
+      manager: 'Manager',
+      investor: 'Investor',
+      other: 'Other'
+    };
+    const type = new URLSearchParams(window.location.search).get('type');
+    const inquiryType = Object.prototype.hasOwnProperty.call(inquiryTypes, type)
+      ? inquiryTypes[type]
+      : 'General';
+
+    document.getElementById('formTitle').textContent = `${inquiryType} enquiry`;
+    document.title = `${inquiryType} enquiry | True Alignment Capital`;
+    document.getElementById('inquiryType').value = inquiryType;
+    document.getElementById('assetClassField').hidden = inquiryType !== 'Investor';
+    document.getElementById('inquiryForm').action =
+      `mailto:tom.wyse@truealignmentcapital.com,juanita.kum-yuen@truealignmentcapital.com?subject=${encodeURIComponent(`${inquiryType} enquiry`)}`;
+  </script>
+</body>
+</html>
